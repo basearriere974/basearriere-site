@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /captcha.php
+Disallow: /envoi.php
+Disallow: /inscription.php
+Disallow: /donnees/
+
+Sitemap: https://basearriere.com/sitemap.xml

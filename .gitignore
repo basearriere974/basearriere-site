@@ -1,0 +1,15 @@
+# Données personnelles : ne jamais versionner
+donnees/
+donnees-base-arriere/
+www/donnees/
+*.csv
+limites.json
+
+# Secrets
+.env
+*.env
+ftp.txt
+
+# Système
+.DS_Store
+Thumbs.db

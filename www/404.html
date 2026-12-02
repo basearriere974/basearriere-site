@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="fr" data-theme="light" style="color-scheme:only light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Page introuvable | Base Arrière</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F5EFE3">
+<meta name="color-scheme" content="only light">
+<link rel="stylesheet" href="/assets/site.css?v=7de1a26a">
+</head>
+<body>
+<a class="saut" href="#contenu">Aller au contenu</a>
+
+<!-- Pictogramme réutilisable : toit en chevron, chevron d’or, base -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="picto" viewBox="0 0 48 48">
+      <path d="M6 24 L24 9 L42 24" fill="none" stroke="#9A4A2E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M13 32 L24 23 L35 32" fill="none" stroke="#B48A43" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M8 40 H40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>
+    </symbol>
+  </defs>
+</svg>
+
+<div class="preo-pop" id="preo-pop" role="dialog" aria-modal="true" aria-labelledby="preo-titre" aria-describedby="preo-texte" hidden>
+  <div class="preo-carte">
+    <svg class="preo-logo" viewBox="0 0 48 48" aria-hidden="true"><path class="c1" d="M6 24 L24 9 L42 24" fill="none" stroke="#9A4A2E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path class="c2" d="M13 32 L24 23 L35 32" fill="none" stroke="#B48A43" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="base" d="M8 40 H40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
+    <p class="preo-sur">Base Arrière, services à domicile</p>
+    <h2 id="preo-titre">Ouverture prochaine<br>à La Réunion.</h2>
+    <p id="preo-texte">Ménage, enfants, administratif, jardinage : laissez-nous votre e-mail, nous vous prévenons dès le lancement.</p>
+    <form class="preo-form" id="preo-form" novalidate>
+      <div class="preo-ligne">
+        <label class="sr-only" for="preo-email">Votre adresse e-mail</label>
+        <input id="preo-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="Votre adresse e-mail" maxlength="254" required>
+        <button type="submit" class="preo-envoi">Me prévenir</button>
+      </div>
+      <input class="preo-piege" name="site_web" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <label class="preo-accord"><input type="checkbox" name="consentement" value="oui" required><span>J’accepte de recevoir par e-mail l’annonce de l’ouverture et les offres de Base Arrière. Désinscription possible à tout moment. <a href="/confidentialite/" data-preo="lien">En savoir plus</a></span></label>
+      <p class="preo-message" role="status" aria-live="polite"></p>
+    </form>
+    <button type="button" class="preo-ok" data-preo="ok">OK</button>
+  </div>
+</div>
+
+<div class="bandeau-sap" role="note" aria-label="Crédit d’impôt services à la personne">
+  <div class="wrap">
+    <!-- LOGO SAP : remplacer ce span par <img src="/assets/images/logo-sap.png" alt="Logo officiel Services à la personne" class="bandeau-sap-logo"> quand le fichier officiel sera fourni -->
+    <span class="bandeau-sap-pastille" aria-hidden="true">50&nbsp;%</span>
+    <p><strong>Services à la personne&nbsp;:</strong> 50&nbsp;% de crédit d’impôt, déduit directement de votre facture avec l’avance immédiate. <a href="/#credit-impot">En savoir plus</a></p>
+  </div>
+</div>
+<header class="entete">
+  <div class="wrap">
+    <a class="marque" href="/" aria-label="Base Arrière, accueil">
+      <svg class="logo-anim" viewBox="0 0 48 48" aria-hidden="true"><path class="c1" d="M6 24 L24 9 L42 24" fill="none" stroke="#9A4A2E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path class="c2" d="M13 32 L24 23 L35 32" fill="none" stroke="#B48A43" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="base" d="M8 40 H40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
+      <span class="nom"><span class="wm">Base Arrière</span><span class="wm-sub">Services à domicile</span></span>
+    </a>
+    <nav class="onglets" aria-label="Navigation principale">
+      <a href="/#services" class="lien-services" data-route="accueil">Nos services</a>
+      <a href="/familles-militaires/" class="lien-services" data-route="uniforme">Familles en uniforme</a>
+      <a href="/qui-sommes-nous/" class="lien-services" data-route="qui-sommes-nous">Les fondatrices</a>
+      <a href="/contact/" class="nav-cta" data-route="contact">Nous contacter</a>
+      <a href="/nous-rejoindre/" class="lien-services nav-cta" data-route="rejoindre">Rejoignez l’équipe</a>
+    </nav>
+    <div class="cta-bloc">
+      <a class="cta-entete cta-telephone" href="/contact/" data-route="contact">Nous contacter</a>
+      <a class="lien-client" title="Espace client" href="/espace-client/" data-route="espace-client"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="8.2" r="3.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M4.8 20c.9-3.6 3.7-5.6 7.2-5.6s6.3 2 7.2 5.6" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg><span>Espace client</span></a>
+      <a class="cta-equipe" href="/nous-rejoindre/" data-route="rejoindre">Rejoignez l’équipe</a>
+      <span class="rs-icones rs-sous-cta"><a class="rs-ico" data-zk="instagram" aria-label="Instagram de Base Arrière (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg></a><a class="rs-ico" data-zk="facebook" aria-label="Facebook de Base Arrière (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.84.24-1.4 1.44-1.4h1.54V4.9a20 20 0 0 0-2.24-.12c-2.22 0-3.74 1.36-3.74 3.84v2.08H8.1v2.9h2.5V21h3z"/></svg></a></span>
+    </div>
+  </div>
+</header>
+
+<main id="contenu" tabindex="-1">
+
+<!-- =================== ACCUEIL =================== -->
+<section class="page active" data-page="introuvable" aria-labelledby="t-404">
+  <div class="heros heros-service"><div class="wrap"><div>
+    <p class="surtitre">Page introuvable</p>
+    <h1 id="t-404">Cette page n’existe pas<br><em>ou a changé d’adresse.</em></h1>
+    <p class="promesse">Revenez à l’accueil ou choisissez un service.</p>
+    <p style="margin-top:24px"><a class="btn btn-plein" href="/">Retour à l’accueil</a> <a class="btn btn-ligne" href="/contact/">Nous contacter</a></p>
+  </div></div></div>
+  <div class="lambrequin" aria-hidden="true"></div>
+  <div class="section"><div class="wrap"><nav class="tuiles" aria-label="Nos services" data-tuiles="grandes"></nav></div></div>
+</section>
+</main>
+
+<footer class="pied">
+  <div class="lambrequin" aria-hidden="true"></div>
+  <div class="wrap">
+    <div>
+      <a class="marque" href="/" aria-label="Base Arrière, accueil">
+        <svg class="logo-anim" viewBox="0 0 48 48" aria-hidden="true"><path class="c1" d="M6 24 L24 9 L42 24" fill="none" stroke="#9A4A2E" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path class="c2" d="M13 32 L24 23 L35 32" fill="none" stroke="#B48A43" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/><path class="base" d="M8 40 H40" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" pathLength="1"/></svg>
+        <span class="nom"><span class="wm">Base Arrière</span><span class="wm-sub">Services à domicile</span></span>
+      </a>
+      <p class="devise-pied">Sur tous les fronts&nbsp;? On tient la maison.</p>
+      <p class="petit">Ménage, enfants, administratif, jardinage et bricolage à domicile, partout à La Réunion depuis notre agence de Saint-Pierre.</p>
+      <span class="rs-icones rs-pied" id="reseaux"><a class="rs-ico" data-zk="instagram" aria-label="Instagram de Base Arrière (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5.2" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4.1" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.3" cy="6.7" r="1.25" fill="currentColor"/></svg></a><a class="rs-ico" data-zk="facebook" aria-label="Facebook de Base Arrière (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M13.6 21v-7.4h2.5l.4-2.9h-2.9V8.9c0-.84.24-1.4 1.44-1.4h1.54V4.9a20 20 0 0 0-2.24-.12c-2.22 0-3.74 1.36-3.74 3.84v2.08H8.1v2.9h2.5V21h3z"/></svg></a><a class="rs-ico" data-zk="linkedin" aria-label="LinkedIn de Base Arrière (nouvel onglet)"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M5.2 8.6h3.1V19H5.2zM6.75 3.9a1.8 1.8 0 1 1 0 3.6 1.8 1.8 0 0 1 0-3.6zM10.3 8.6h3v1.42h.04c.42-.8 1.44-1.64 2.97-1.64 3.17 0 3.76 2.08 3.76 4.8V19h-3.1v-5.2c0-1.24-.02-2.84-1.73-2.84-1.73 0-2 1.35-2 2.75V19h-3.1z"/></svg></a><a class="rs-ico" data-zk="email" href="#" aria-label="Écrire à Base Arrière par e-mail" title="E-mail"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5.5" width="18" height="13" rx="2.6" fill="none" stroke="currentColor" stroke-width="1.9"/><path d="M4 7.5l8 6 8-6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></svg></a><a class="rs-ico" data-zk="tel" href="#" aria-label="Appeler Base Arrière" title="Téléphone"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7.2 3.8l2.3-.4 1.5 4.2-1.9 1.5a11.5 11.5 0 0 0 5.8 5.8l1.5-1.9 4.2 1.5-.4 2.3a2.2 2.2 0 0 1-2.3 1.8A15.6 15.6 0 0 1 5.4 6.1a2.2 2.2 0 0 1 1.8-2.3z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></svg></a></span>
+    </div>
+    <div>
+      <h3>Nos services</h3>
+      <ul>
+        <li><a href="/menage/">L’Intendance : ménage, repassage</a></li>
+        <li><a href="/garde-enfants/">La Relève : enfants</a></li>
+        <li><a href="/aide-administrative/">Le Bureau : administratif, informatique</a></li>
+        <li><a href="/jardinage/">Le Terrain : jardin, bricolage</a></li>
+        <li><a href="/familles-militaires/">Familles en uniforme</a></li>
+        <li><a href="/contact/">Demander un devis</a></li>
+        <li><a href="/faq/">Questions fréquentes</a></li>
+        <li><a href="/qui-sommes-nous/">Les fondatrices</a></li>
+        <li><a href="/nous-rejoindre/">Nous rejoindre</a></li>
+        <li><a href="/espace-client/">Espace client</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Nous joindre</h3>
+      <ul>
+        <li><a data-zk="tel" href="#"><span>Par téléphone</span></a></li>
+        <li><a data-zk="email" href="#"><span>Par e-mail</span></a></li>
+        <li><a href="/mentions-legales/">Mentions légales</a></li>
+        <li><a href="/confidentialite/">Politique de confidentialité</a></li>
+      </ul>
+    </div>
+    <div class="legal">
+      <div class="sap-ligne fiscal" style="margin:0 0 14px"><span class="logo-sap" style="width:84px;height:84px" aria-label="Logo officiel Services à la personne">Logo officiel SAP</span><p>Organisme déclaré Services à la personne<br>n° <span data-zk="sap">[n° de déclaration SAP]</span>. Mode d’intervention : prestataire.</p></div>
+      <p>Base Arrière Réunion, SAS au capital de 1 000 €, Saint-Pierre (La Réunion). Entreprise privée, sans lien avec le ministère des Armées ni avec l’action sociale des armées.</p>
+      <p>© <span id="annee"></span> Base Arrière</p>
+    </div>
+  </div>
+</footer>
+
+<template id="tpl-autres">
+  <div class="section autres-services">
+    <div class="wrap">
+      <h2 style="font-size:clamp(1.4rem,2.6vw,1.9rem);margin-bottom:18px">Nos autres services</h2>
+      <nav class="tuiles-mini" aria-label="Nos autres services"></nav>
+      <p style="margin-top:18px"><a class="lien" href="/">Retour à l’accueil</a></p>
+    </div>
+  </div>
+</template>
+
+<template id="tpl-formulaire">
+  <div class="contact">
+    <div>
+      <h2 class="titre-form">Demandez votre devis gratuit</h2>
+      <p class="doux">Décrivez votre besoin et, si vous le souhaitez, la date et l’heure qui vous conviennent. Nous vous rappelons pour confirmer le créneau.</p>
+      <p class="direct-titre">Nous contacter</p>
+      <div class="direct">
+        <a data-zk="tel" href="#"><span>Par téléphone</span></a>
+        <a data-zk="email" href="#"><span>Par e-mail</span></a>
+      </div>
+    </div>
+    <form class="demande" novalidate>
+      <div class="champs">
+        <div class="champ"><label>Prénom et nom</label><input name="nom" autocomplete="name" required><span class="erreur" aria-live="polite"></span></div>
+        <div class="champ"><label>Téléphone</label><input name="tel" type="tel" autocomplete="tel" inputmode="tel" required><span class="erreur" aria-live="polite"></span></div>
+        <div class="champ"><label>E-mail <span class="doux">(facultatif)</span></label><input name="email" type="email" autocomplete="email"><span class="erreur" aria-live="polite"></span></div>
+        <div class="champ"><label>Commune</label><input name="commune" autocomplete="address-level2" required placeholder="Saint-Pierre, Le Tampon…"><span class="erreur" aria-live="polite"></span></div>
+        <div class="champ"><label>Date souhaitée <span class="doux">(facultatif)</span></label><input name="date" type="date"><span class="erreur" aria-live="polite"></span></div>
+        <div class="champ"><label>Heure souhaitée <span class="doux">(facultatif)</span></label><input name="heure" type="time" step="900"><span class="erreur" aria-live="polite"></span></div>
+        <label class="consentement large-urgence" style="grid-column:1/-1;margin:0"><input type="checkbox" name="urgent" value="oui"><span><strong style="color:var(--texte)">C’est urgent.</strong> Vous avez besoin de nous sous 24 à 48 heures : nous vous rappelons en priorité, selon nos disponibilités.</span></label>
+        <div class="champ large"><label>Service souhaité</label>
+          <select name="service" required>
+            <option value="">Choisissez un service</option>
+            <option value="L’Intendance : ménage et repassage">L’Intendance : ménage et repassage</option>
+            <option value="La Relève : garde d’enfants">La Relève : garde d’enfants et sortie d’école</option>
+            <option value="La Relève : soutien scolaire">La Relève : soutien scolaire</option>
+            <option value="Le Bureau : aide administrative">Le Bureau : aide administrative</option>
+            <option value="Le Bureau : assistance informatique">Le Bureau : assistance informatique</option>
+            <option value="Le Terrain : jardinage et petit bricolage">Le Terrain : jardinage et petit bricolage</option>
+            <option value="Plusieurs services">Plusieurs services</option>
+          </select><span class="erreur" aria-live="polite"></span></div>
+        <fieldset class="champ large demarches-bureau" hidden><legend>Sur quoi pouvons-nous vous aider&nbsp;? <span class="doux">(plusieurs choix possibles)</span></legend>
+          <div class="choix">
+            <label><input type="checkbox" name="demarches" value="Carte grise">Carte grise <span class="doux">(achat, vente, changement d’adresse)</span></label>
+            <label><input type="checkbox" name="demarches" value="Carte d’identité ou passeport">Carte d’identité ou passeport <span class="doux">(pré-demande, rendez-vous en mairie)</span></label>
+            <label><input type="checkbox" name="demarches" value="Permis de conduire">Permis de conduire <span class="doux">(renouvellement, perte, échange)</span></label>
+            <label><input type="checkbox" name="demarches" value="Double authentification et accès bloqués">Double authentification, codes et accès bloqués</label>
+            <label><input type="checkbox" name="demarches" value="Comptes en ligne (FranceConnect, impots.gouv, ameli, CAF)">Comptes en ligne <span class="doux">(FranceConnect, impots.gouv, ameli, CAF…)</span></label>
+            <label><input type="checkbox" name="demarches" value="Déclaration de revenus">Déclaration de revenus</label>
+            <label><input type="checkbox" name="demarches" value="CAF, retraite, Sécurité sociale, mutuelle">CAF, retraite, Sécurité sociale, mutuelle</label>
+            <label><input type="checkbox" name="demarches" value="Changement d’adresse (déménagement, mutation)">Changement d’adresse <span class="doux">(déménagement, mutation)</span></label>
+            <label><input type="checkbox" name="demarches" value="Courrier, classement, résiliations">Courrier, classement, résiliations</label>
+            <label><input type="checkbox" name="demarches" value="Ordinateur, imprimante, smartphone">Ordinateur, imprimante, smartphone</label>
+            <label><input type="checkbox" name="demarches" value="Autre démarche">Autre démarche <span class="doux">(précisez ci-dessous)</span></label>
+          </div>
+        </fieldset>
+        <div class="champ large"><label>Votre besoin</label><textarea name="message" placeholder="Taille du logement, fréquence souhaitée, âge des enfants, date d’arrivée sur l’île…"></textarea></div>
+      </div>
+      <div class="verif" hidden>
+        <div class="piege" aria-hidden="true"><label>Ne pas remplir ce champ<input name="site_web" tabindex="-1" autocomplete="off"></label></div>
+        <div class="champ"><label class="q-captcha">Vérification anti-robot</label>
+          <div class="verif-ligne"><input name="captcha" inputmode="numeric" autocomplete="off" maxlength="3" placeholder="Votre réponse"><button type="button" class="autre-q">Autre question</button></div>
+          <span class="erreur" aria-live="polite"></span></div>
+      </div>
+      <label class="consentement"><input type="checkbox" name="rgpd" required><span>J’ai pris connaissance de la <a href="/confidentialite/">politique de confidentialité</a> : mes informations servent uniquement à répondre à ma demande et ne sont ni vendues ni cédées.</span></label>
+      <span class="erreur erreur-rgpd" aria-live="polite" style="color:var(--terre);font-size:.85rem;display:block;margin:-8px 0 12px"></span>
+      <button class="btn btn-fonce" type="submit">Envoyer ma demande</button>
+      <div class="retour" role="status"></div>
+    </form>
+  </div>
+</template>
+
+<div class="chat" id="chat">
+  <div class="chat-panneau" id="chat-panneau" role="dialog" aria-label="Naïs et Lina, assistant de Base Arrière" hidden>
+    <div class="chat-tete">
+      <span class="chat-avatar"><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M6 24 L24 9 L42 24" fill="none" stroke="#9A4A2E" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/><path d="M13 32 L24 23 L35 32" fill="none" stroke="#B48A43" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 40 H40" fill="none" stroke="#3F4E3A" stroke-width="3.4" stroke-linecap="round"/></svg></span>
+      <span><strong>Naïs &amp; Lina</strong><small>sont à votre écoute</small></span>
+      <button type="button" class="chat-fermer" aria-label="Fermer">&times;</button>
+    </div>
+    <div class="chat-fil" id="chat-fil" aria-live="polite"></div>
+    <form class="chat-saisie" id="chat-saisie" autocomplete="off">
+      <label class="sr-only" for="chat-texte">Votre question</label>
+      <input id="chat-texte" maxlength="300" placeholder="Posez votre question…">
+      <button type="submit" aria-label="Envoyer"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+    </form>
+    <p class="chat-pied">Assistant automatique. Ce que vous tapez reste dans votre navigateur : rien n’est envoyé ni enregistré.</p>
+  </div>
+  <button type="button" class="chat-bouton" id="chat-bouton" aria-expanded="false" aria-controls="chat-panneau"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 20.5l1.5-4.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="chat-libelle">Une question&nbsp;?</span></button>
+</div>
+<script src="/assets/site.js?v=253f4246" defer></script>
+</body>
+</html>
