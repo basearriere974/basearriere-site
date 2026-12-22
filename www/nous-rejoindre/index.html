@@ -138,7 +138,7 @@
         <p class="doux petit" style="margin-top:20px">Pour la garde d’enfants, un extrait de casier judiciaire vous sera demandé avant toute mission. Toutes les candidatures sont étudiées sur les seules compétences, sans aucune discrimination.</p>
       </div>
       <ol class="parcours-liste">
-        <li><span class="parcours-quand">Vous candidatez</span><p>Par le formulaire ci-dessous, avec votre CV.</p></li>
+        <li><span class="parcours-quand">Vous candidatez</span><p>Par le formulaire ci-dessous. Le CV est facultatif.</p></li>
         <li><span class="parcours-quand">Nous vous appelons</span><p>Un premier échange sur votre expérience et vos disponibilités.</p></li>
         <li><span class="parcours-quand">Nous nous rencontrons</span><p>Un entretien, puis la vérification de vos références.</p></li>
         <li><span class="parcours-quand">Vous commencez</span><p>Présentée au client avant la première intervention, avec des consignes écrites.</p></li>
@@ -150,8 +150,8 @@
     <div class="wrap">
       <div class="contact">
         <div>
-          <h2>Déposer ma candidature</h2>
-          <p class="doux">Remplissez le formulaire ci-dessous et joignez votre CV : nous étudions chaque candidature et vous répondons rapidement.</p>
+          <h2>Proposer mes services</h2>
+          <p class="doux">Vous êtes à votre compte et vous fixez vos tarifs&nbsp;: dites-nous ce que vous proposez, où et à quel prix. Comptez environ 5 minutes. Nous étudions chaque réponse.</p>
         </div>
         <form class="candidature" novalidate>
           <div class="champs">
@@ -162,10 +162,11 @@
             <div class="champ large"><label for="c-adresse">Adresse</label><input id="c-adresse" name="adresse" autocomplete="street-address" required placeholder="Numéro et rue"><span class="erreur" aria-live="polite"></span></div>
             <div class="champ"><label for="c-cp">Code postal</label><input id="c-cp" name="cp" autocomplete="postal-code" inputmode="numeric" maxlength="5" required placeholder="97410"><span class="erreur" aria-live="polite"></span></div>
             <div class="champ"><label for="c-commune">Ville</label><input id="c-commune" name="commune" autocomplete="address-level2" required placeholder="Saint-Pierre"><span class="erreur" aria-live="polite"></span></div>
-            <fieldset class="champ large"><legend>Le ou les métiers qui vous intéressent <span class="doux">(plusieurs choix possibles)</span></legend>
+            <fieldset class="champ large"><legend>Les prestations que vous proposez <span class="doux">(plusieurs choix possibles)</span></legend>
               <div class="choix" data-groupe="metiers">
                 <label><input type="checkbox" name="metiers" value="Ménage">Ménage</label>
                 <label><input type="checkbox" name="metiers" value="Repassage">Repassage</label>
+                <label><input type="checkbox" name="metiers" value="Grand ménage">Grand ménage, déménagement</label>
                 <label><input type="checkbox" name="metiers" value="Garde d’enfants">Garde d’enfants (plus de 3 ans)</label>
                 <label><input type="checkbox" name="metiers" value="Soutien scolaire">Soutien scolaire</label>
                 <label><input type="checkbox" name="metiers" value="Aide administrative">Aide administrative</label>
@@ -173,7 +174,6 @@
                 <label><input type="checkbox" name="metiers" value="Jardinage">Jardinage</label>
                 <label><input type="checkbox" name="metiers" value="Petit bricolage">Petit bricolage</label>
               </div><span class="erreur" aria-live="polite"></span>
-              <p class="doux petit" style="margin:6px 0 0">Un court questionnaire s’affiche pour chaque métier coché. Toutes les questions sont obligatoires, sauf mention contraire.</p>
             </fieldset>
             <fieldset class="champ large"><legend>Vos disponibilités</legend>
               <div class="choix">
@@ -181,7 +181,9 @@
                 <label><input type="checkbox" name="dispos" value="Après-midi">Après-midi</label>
                 <label><input type="checkbox" name="dispos" value="Sortie d’école">Sortie d’école</label>
                 <label><input type="checkbox" name="dispos" value="Soir">Soir</label>
-                <label><input type="checkbox" name="dispos" value="Week-end">Week-end</label>
+                <label><input type="checkbox" name="dispos" value="Nuit">Nuit</label>
+                <label><input type="checkbox" name="dispos" value="Samedi">Samedi</label>
+                <label><input type="checkbox" name="dispos" value="Dimanche et jours fériés">Dimanche et jours fériés</label>
                 <label><input type="checkbox" name="dispos" value="Vacances scolaires">Vacances scolaires</label>
               </div>
             </fieldset>
@@ -193,27 +195,49 @@
                 <label><input type="checkbox" name="zones" value="Est">Est <span class="doux">(Saint-André, Saint-Benoît, Bras-Panon…)</span></label>
               </div><span class="erreur" aria-live="polite"></span>
             </fieldset>
-            <div class="champ"><label for="c-statut">Votre situation</label>
+            <div class="champ large"><label for="c-statut">Votre situation</label>
               <select id="c-statut" name="statut" required>
                 <option value="">Choisissez</option>
+                <option>Je suis à mon compte (micro-entreprise ou autre)</option>
+                <option>Je crée mon entreprise</option>
                 <option>Je recherche un emploi salarié</option>
-                <option>Je suis déjà à mon compte (micro-entreprise ou autre)</option>
-                <option>Les deux me conviennent</option>
-              </select><span class="erreur" aria-live="polite"></span></div>
-            <div class="champ"><label for="c-sap">Êtes-vous déclaré(e) en services à la personne (SAP)&nbsp;?</label>
+              </select><span class="erreur" aria-live="polite"></span>
+              <p class="doux petit" data-salarie hidden style="margin:10px 0 0">Aujourd’hui, nous travaillons avec des indépendants. Laissez-nous vos coordonnées&nbsp;: nous vous écrirons si nous ouvrons un poste salarié.</p></div>
+            <div class="champ" data-independant><label for="c-entreprise">Nom de l’entreprise <span class="doux">(facultatif)</span></label><input id="c-entreprise" name="entreprise" autocomplete="organization" maxlength="120"><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-siret><label for="c-siret">Numéro SIRET <span class="doux">(14 chiffres)</span></label><input id="c-siret" name="siret" inputmode="numeric" autocomplete="off" maxlength="18" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ large" data-independant><label for="c-sap">Êtes-vous déclaré(e) en services à la personne (SAP)&nbsp;?</label>
               <select id="c-sap" name="sap" required>
                 <option value="">Choisissez</option>
-                <option>Oui, j’ai un numéro de déclaration SAP</option>
+                <option>Oui</option>
                 <option>Déclaration en cours</option>
                 <option>Non</option>
               </select><span class="erreur" aria-live="polite"></span></div>
-            <div class="questionnaire champ large" data-pour="Ménage|Repassage" hidden>
+            <div class="champ" data-independant data-sap-oui hidden><label for="c-sapnum">Numéro de déclaration SAP</label><input id="c-sapnum" name="sap_numero" autocomplete="off" maxlength="40" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-sap-oui hidden><label for="c-sapact">Activités déclarées <span class="doux">(facultatif)</span></label><input id="c-sapact" name="sap_activites" maxlength="200"><span class="erreur" aria-live="polite"></span></div>
+            <fieldset class="champ large" data-independant><legend>Avez-vous une assurance responsabilité civile professionnelle&nbsp;?</legend>
+              <div class="choix" data-obligatoire="Merci de répondre à cette question."><label><input type="radio" name="rcpro" value="Oui">Oui</label><label><input type="radio" name="rcpro" value="En cours">En cours</label><label><input type="radio" name="rcpro" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
+            <fieldset class="champ large" data-independant><legend>Facturez-vous la TVA&nbsp;?</legend>
+              <div class="choix" data-obligatoire="Merci de répondre à cette question."><label><input type="radio" name="tva" value="Oui">Oui</label><label><input type="radio" name="tva" value="Non, franchise en base">Non, franchise en base</label></div><span class="erreur" aria-live="polite"></span></fieldset>
+            <div class="champ" data-independant data-tarif="Ménage" hidden><label for="c-tarif-menage">Ménage <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-menage" name="tarif_menage" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-tarif="Repassage" hidden><label for="c-tarif-repassage">Repassage <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-repassage" name="tarif_repassage" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-tarif="Grand ménage" hidden><label for="c-tarif-grandmenage">Grand ménage, déménagement <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-grandmenage" name="tarif_grandmenage" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-tarif="Garde d’enfants" hidden><label for="c-tarif-garde">Garde d’enfants (plus de 3 ans) <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-garde" name="tarif_garde" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-tarif="Soutien scolaire" hidden><label for="c-tarif-scolaire">Soutien scolaire <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-scolaire" name="tarif_scolaire" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-tarif="Aide administrative" hidden><label for="c-tarif-admin">Aide administrative <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-admin" name="tarif_admin" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-tarif="Assistance informatique" hidden><label for="c-tarif-info">Assistance informatique <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-info" name="tarif_info" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-tarif="Jardinage" hidden><label for="c-tarif-jardin">Jardinage <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-jardin" name="tarif_jardin" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-tarif="Petit bricolage" hidden><label for="c-tarif-bricolage">Petit bricolage <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-bricolage" name="tarif_bricolage" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ large" data-independant><label for="c-majoration">Tarif différent le soir, la nuit, le dimanche ou les jours fériés&nbsp;? <span class="doux">(facultatif)</span></label><input id="c-majoration" name="majoration" maxlength="200"><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ large" data-independant><label for="c-deplacement">Frais de déplacement <span class="doux">(facultatif)</span></label><input id="c-deplacement" name="deplacement" maxlength="200"><span class="erreur" aria-live="polite"></span></div>
+            <fieldset class="champ large"><legend>Vos déplacements</legend>
+              <div class="choix" data-obligatoire="Merci de répondre à cette question."><label><input type="radio" name="vehicule" value="Permis et véhicule">Permis et véhicule</label><label><input type="radio" name="vehicule" value="Permis, sans véhicule">Permis, sans véhicule</label><label><input type="radio" name="vehicule" value="Sans permis">Sans permis</label></div><span class="erreur" aria-live="polite"></span></fieldset>
+            <div class="champ large"><label for="c-heures">Heures possibles par semaine, environ <span class="doux">(facultatif)</span></label><input id="c-heures" name="heures" inputmode="numeric" maxlength="20"><span class="erreur" aria-live="polite"></span></div>
+            <fieldset class="champ large"><legend>Pouvez-vous fournir des références de particuliers&nbsp;?</legend>
+              <div class="choix" data-obligatoire="Merci de répondre à cette question."><label><input type="radio" name="references" value="Oui">Oui</label><label><input type="radio" name="references" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
+            <div class="questionnaire champ large" data-pour="Ménage|Repassage|Grand ménage" hidden>
               <h3>Questions : ménage et repassage</h3>
               <fieldset class="question"><legend>Votre expérience en ménage</legend><div class="choix" data-groupe="menage_exp" data-requis="1"><label><input type="radio" name="menage_exp" value="Aucune">Aucune</label><label><input type="radio" name="menage_exp" value="Moins d’un an">Moins d’un an</label><label><input type="radio" name="menage_exp" value="1 à 3 ans">1 à 3 ans</label><label><input type="radio" name="menage_exp" value="Plus de 3 ans">Plus de 3 ans</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Où avez-vous travaillé ? <span class="doux">(facultatif)</span></legend><div class="choix" data-groupe="menage_lieux"><label><input type="checkbox" name="menage_lieux" value="Chez des particuliers">Chez des particuliers</label><label><input type="checkbox" name="menage_lieux" value="En entreprise">En entreprise</label><label><input type="checkbox" name="menage_lieux" value="Hôtellerie ou locations">Hôtellerie ou locations</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-              <fieldset class="question"><legend>Savez-vous repasser ?</legend><div class="choix" data-groupe="menage_repassage" data-requis="1"><label><input type="radio" name="menage_repassage" value="Oui">Oui</label><label><input type="radio" name="menage_repassage" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-              <fieldset class="question"><legend>Vos déplacements</legend><div class="choix" data-groupe="menage_vehicule" data-requis="1"><label><input type="radio" name="menage_vehicule" value="Permis et véhicule">Permis et véhicule</label><label><input type="radio" name="menage_vehicule" value="Permis, sans véhicule">Permis, sans véhicule</label><label><input type="radio" name="menage_vehicule" value="Sans permis">Sans permis</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-              <fieldset class="question"><legend>Pouvez-vous fournir des références ?</legend><div class="choix" data-groupe="menage_ref" data-requis="1"><label><input type="radio" name="menage_ref" value="Oui">Oui</label><label><input type="radio" name="menage_ref" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
             </div>
             <div class="questionnaire champ large" data-pour="Garde d’enfants" hidden>
               <h3>Questions : garde d’enfants</h3>
@@ -221,7 +245,6 @@
               <fieldset class="question"><legend>Dans quel cadre ? <span class="doux">(facultatif)</span></legend><div class="choix" data-groupe="garde_cadre"><label><input type="checkbox" name="garde_cadre" value="En famille (nounou, baby-sitting)">En famille (nounou, baby-sitting)</label><label><input type="checkbox" name="garde_cadre" value="En structure (crèche, école, centre de loisirs)">En structure (crèche, école, centre de loisirs)</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Avez-vous le CAP Accompagnant éducatif petite enfance ?</legend><div class="choix" data-groupe="garde_cap" data-requis="1"><label><input type="radio" name="garde_cap" value="Oui">Oui</label><label><input type="radio" name="garde_cap" value="En cours">En cours</label><label><input type="radio" name="garde_cap" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Autres diplômes <span class="doux">(facultatif)</span></legend><div class="choix" data-groupe="garde_diplomes"><label><input type="checkbox" name="garde_diplomes" value="BAFA">BAFA</label><label><input type="checkbox" name="garde_diplomes" value="Auxiliaire de puériculture">Auxiliaire de puériculture</label><label><input type="checkbox" name="garde_diplomes" value="Premiers secours (PSC1)">Premiers secours (PSC1)</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-              <fieldset class="question"><legend>Vos déplacements</legend><div class="choix" data-groupe="garde_vehicule" data-requis="1"><label><input type="radio" name="garde_vehicule" value="Permis et véhicule">Permis et véhicule</label><label><input type="radio" name="garde_vehicule" value="Permis, sans véhicule">Permis, sans véhicule</label><label><input type="radio" name="garde_vehicule" value="Sans permis">Sans permis</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Acceptez-vous de présenter un extrait de casier judiciaire avant votre première mission ?</legend><div class="choix" data-groupe="garde_casier" data-requis="1" data-ok="Oui" data-msg="L’extrait de casier judiciaire est indispensable pour garder des enfants."><label><input type="radio" name="garde_casier" value="Oui">Oui</label><label><input type="radio" name="garde_casier" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
             </div>
             <div class="questionnaire champ large" data-pour="Aide administrative|Assistance informatique" hidden>
@@ -230,7 +253,6 @@
               <fieldset class="question"><legend>Dans quel domaine ? <span class="doux">(facultatif)</span></legend><div class="choix" data-groupe="admin_domaines"><label><input type="checkbox" name="admin_domaines" value="Secrétariat">Secrétariat</label><label><input type="checkbox" name="admin_domaines" value="Comptabilité">Comptabilité</label><label><input type="checkbox" name="admin_domaines" value="Ressources humaines ou paie">Ressources humaines ou paie</label><label><input type="checkbox" name="admin_domaines" value="Accueil et relation client">Accueil et relation client</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Les démarches en ligne (CAF, impots.gouv, Ameli…)</legend><div class="choix" data-groupe="admin_enligne" data-requis="1"><label><input type="radio" name="admin_enligne" value="Très à l’aise">Très à l’aise</label><label><input type="radio" name="admin_enligne" value="À l’aise">À l’aise</label><label><input type="radio" name="admin_enligne" value="Peu à l’aise">Peu à l’aise</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Word et Excel</legend><div class="choix" data-groupe="admin_bureautique" data-requis="1"><label><input type="radio" name="admin_bureautique" value="Je maîtrise">Je maîtrise</label><label><input type="radio" name="admin_bureautique" value="Les bases">Les bases</label><label><input type="radio" name="admin_bureautique" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-              <fieldset class="question"><legend>Vos déplacements</legend><div class="choix" data-groupe="admin_vehicule" data-requis="1"><label><input type="radio" name="admin_vehicule" value="Permis et véhicule">Permis et véhicule</label><label><input type="radio" name="admin_vehicule" value="Permis, sans véhicule">Permis, sans véhicule</label><label><input type="radio" name="admin_vehicule" value="Sans permis">Sans permis</label></div><span class="erreur" aria-live="polite"></span></fieldset>
             </div>
             <div class="questionnaire champ large" data-pour="Soutien scolaire" hidden>
               <h3>Questions : soutien scolaire</h3>
@@ -238,17 +260,14 @@
               <fieldset class="question"><legend>Les matières que vous pouvez enseigner</legend><div class="choix" data-groupe="lekol_matieres" data-requis="1"><label><input type="checkbox" name="lekol_matieres" value="Mathématiques">Mathématiques</label><label><input type="checkbox" name="lekol_matieres" value="Français">Français</label><label><input type="checkbox" name="lekol_matieres" value="Anglais">Anglais</label><label><input type="checkbox" name="lekol_matieres" value="Physique-chimie">Physique-chimie</label><label><input type="checkbox" name="lekol_matieres" value="SVT">SVT</label><label><input type="checkbox" name="lekol_matieres" value="Histoire-géographie">Histoire-géographie</label><label><input type="checkbox" name="lekol_matieres" value="Espagnol">Espagnol</label><label><input type="checkbox" name="lekol_matieres" value="Autre">Autre</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Les niveaux</legend><div class="choix" data-groupe="lekol_niveaux" data-requis="1"><label><input type="checkbox" name="lekol_niveaux" value="Primaire">Primaire</label><label><input type="checkbox" name="lekol_niveaux" value="Collège">Collège</label><label><input type="checkbox" name="lekol_niveaux" value="Lycée">Lycée</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Votre expérience d’enseignement</legend><div class="choix" data-groupe="lekol_exp" data-requis="1"><label><input type="radio" name="lekol_exp" value="Aucune">Aucune</label><label><input type="radio" name="lekol_exp" value="Cours particuliers ponctuels">Cours particuliers ponctuels</label><label><input type="radio" name="lekol_exp" value="Cours particuliers réguliers">Cours particuliers réguliers</label><label><input type="radio" name="lekol_exp" value="Enseignant ou formateur">Enseignant ou formateur</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-              <fieldset class="question"><legend>Vos déplacements</legend><div class="choix" data-groupe="lekol_vehicule" data-requis="1" data-ok="Permis et véhicule" data-msg="Le soutien scolaire demande d’être véhiculé pour se rendre chez les familles."><label><input type="radio" name="lekol_vehicule" value="Permis et véhicule">Permis et véhicule</label><label><input type="radio" name="lekol_vehicule" value="Permis, sans véhicule">Permis, sans véhicule</label><label><input type="radio" name="lekol_vehicule" value="Sans permis">Sans permis</label></div><span class="erreur" aria-live="polite"></span></fieldset>
             </div>
             <div class="questionnaire champ large" data-pour="Jardinage|Petit bricolage" hidden>
               <h3>Questions : jardinage et bricolage</h3>
               <fieldset class="question"><legend>Votre expérience</legend><div class="choix" data-groupe="jardin_exp" data-requis="1"><label><input type="radio" name="jardin_exp" value="Aucune">Aucune</label><label><input type="radio" name="jardin_exp" value="Moins d’un an">Moins d’un an</label><label><input type="radio" name="jardin_exp" value="1 à 3 ans">1 à 3 ans</label><label><input type="radio" name="jardin_exp" value="Plus de 3 ans">Plus de 3 ans</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Ce que vous savez faire</legend><div class="choix" data-groupe="jardin_savoir" data-requis="1"><label><input type="checkbox" name="jardin_savoir" value="Tonte">Tonte</label><label><input type="checkbox" name="jardin_savoir" value="Taille de haies">Taille de haies</label><label><input type="checkbox" name="jardin_savoir" value="Débroussaillage">Débroussaillage</label><label><input type="checkbox" name="jardin_savoir" value="Montage de meubles">Montage de meubles</label><label><input type="checkbox" name="jardin_savoir" value="Petites réparations">Petites réparations</label></div><span class="erreur" aria-live="polite"></span></fieldset>
               <fieldset class="question"><legend>Avez-vous votre propre matériel ?</legend><div class="choix" data-groupe="jardin_materiel" data-requis="1"><label><input type="radio" name="jardin_materiel" value="Oui">Oui</label><label><input type="radio" name="jardin_materiel" value="En partie">En partie</label><label><input type="radio" name="jardin_materiel" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-              <fieldset class="question"><legend>Vos déplacements</legend><div class="choix" data-groupe="jardin_vehicule" data-requis="1"><label><input type="radio" name="jardin_vehicule" value="Permis et véhicule">Permis et véhicule</label><label><input type="radio" name="jardin_vehicule" value="Permis, sans véhicule">Permis, sans véhicule</label><label><input type="radio" name="jardin_vehicule" value="Sans permis">Sans permis</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-              <fieldset class="question"><legend>Pouvez-vous fournir des références ?</legend><div class="choix" data-groupe="jardin_ref" data-requis="1"><label><input type="radio" name="jardin_ref" value="Oui">Oui</label><label><input type="radio" name="jardin_ref" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
             </div>
-            <div class="champ large mode-serveur" hidden><label for="c-cv">Votre CV <span class="doux">(PDF, Word ou photo, 4 Mo maximum)</span></label><input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png" required><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ large mode-serveur" hidden><label for="c-cv">Votre CV ou une présentation <span class="doux">(facultatif, PDF, Word ou photo, 4 Mo maximum)</span></label><input id="c-cv" name="cv" type="file" accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"><span class="erreur" aria-live="polite"></span></div>
             <div class="champ large"><label for="c-exp">Un mot sur vous <span class="doux">(facultatif)</span></label><textarea id="c-exp" name="experience" placeholder="Ce qui vous plaît dans ce métier, une expérience à souligner…"></textarea></div>
           </div>
           <div class="verif" hidden>
@@ -401,6 +420,6 @@
   </div>
   <button type="button" class="chat-bouton" id="chat-bouton" aria-expanded="false" aria-controls="chat-panneau"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 20.5l1.5-4.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="chat-libelle">Une question&nbsp;?</span></button>
 </div>
-<script src="/assets/site.js?v=253f4246" defer></script>
+<script src="/assets/site.js?v=e7405dc6" defer></script>
 </body>
 </html>
