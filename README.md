@@ -11,7 +11,7 @@ Le dossier `www/` correspond au dossier `www` de l'hébergement OVH.
 | `www/index.html`, `www/<page>/index.html` | Pages du site (HTML statique) |
 | `www/assets/site.css`, `www/assets/site.js` | Styles et scripts (sans framework) |
 | `www/assets/images/`, `www/assets/polices/` | Images et polices (DM Serif Display, DM Sans) |
-| `www/envoi.php` | Demandes de devis et candidatures : envoi par e-mail à contact@basearriere.com, CV joint |
+| `www/envoi.php` | Demandes de devis et candidatures : envoi par e-mail (devis : contact@, candidatures : recrutement@, CV joint) |
 | `outils/tableau-demandes.gs` | Script Google (hors site) : range chaque demande dans un tableau Google Sheets et les CV dans un dossier Drive |
 | `www/captcha.php` | Question anti-robot des formulaires (gardée en session) |
 | `www/inscription.php` | Liste d'attente de l'ouverture : enregistre dans `inscrits.csv` hors du dossier `www` |

@@ -6,8 +6,10 @@
    ===================================================================== */
 
 /* ---------- RÉGLAGES ---------- */
-// Adresse qui reçoit les demandes et les candidatures
+// Adresse qui reçoit les demandes de devis
 const DESTINATAIRE = 'contact@basearriere.com';
+// Adresse qui reçoit les candidatures
+const DESTINATAIRE_CANDIDATURES = 'recrutement@basearriere.com';
 // Adresse d'expédition : elle doit appartenir à votre domaine
 const EXPEDITEUR = 'contact@basearriere.com';
 const NOM_EXPEDITEUR = 'Site Base Arrière';
@@ -174,7 +176,7 @@ if ($piece) {
     $message = chunk_split(base64_encode($corps));
 }
 
-$ok = mail(DESTINATAIRE, entete_utf8($sujet), $message, implode("\r\n", $entetes), '-f' . EXPEDITEUR);
+$ok = mail($f === 'candidature' ? DESTINATAIRE_CANDIDATURES : DESTINATAIRE, entete_utf8($sujet), $message, implode("\r\n", $entetes), '-f' . EXPEDITEUR);
 if (!$ok && $drive !== true) {
     repondre(false, 'envoi', 'L’envoi a échoué. Appelez-nous ou écrivez-nous un e-mail.');
 }
