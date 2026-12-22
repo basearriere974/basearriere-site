@@ -91,7 +91,7 @@ if ($reponse === '' || (int)$reponse !== (int)$c['rep']) {
 // Limite d'envois par visiteur
 $envois = array_filter($_SESSION['envois'] ?? [], function ($t) { return time() - $t < 3600; });
 if (count($envois) >= ENVOIS_MAX_HEURE) {
-    repondre(false, 'limite', 'Trop d’envois en peu de temps. Appelez-nous ou écrivez-nous sur WhatsApp.');
+    repondre(false, 'limite', 'Trop d’envois en peu de temps. Appelez-nous ou écrivez-nous un e-mail.');
 }
 
 // Contenu
@@ -176,7 +176,7 @@ if ($piece) {
 
 $ok = mail(DESTINATAIRE, entete_utf8($sujet), $message, implode("\r\n", $entetes), '-f' . EXPEDITEUR);
 if (!$ok && $drive !== true) {
-    repondre(false, 'envoi', 'L’envoi a échoué. Appelez-nous ou écrivez-nous sur WhatsApp.');
+    repondre(false, 'envoi', 'L’envoi a échoué. Appelez-nous ou écrivez-nous un e-mail.');
 }
 
 $envois[] = time();
