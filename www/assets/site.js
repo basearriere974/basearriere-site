@@ -819,6 +819,7 @@ const ZK = {
       });
       // « Les deux » : la personne n'a pas forcément d'entreprise, SIRET et tarifs restent facultatifs
       f.querySelectorAll("[data-siret] input, [data-tarif] input").forEach(function(x){ x.required = !deux; });
+      f.querySelectorAll("[data-deux]").forEach(function(x){ x.hidden = !deux; });
     };
     f.addEventListener("change", majAffichage);
     f.addEventListener("reset", function(){ setTimeout(majAffichage, 0); });
