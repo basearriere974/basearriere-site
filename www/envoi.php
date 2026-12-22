@@ -65,6 +65,101 @@ function enregistrer_drive(string $formulaire, array $donnees, string $detail, ?
     return is_array($rep) && !empty($rep['ok']);
 }
 
+// Titre du mail de candidature : le secteur d'abord, puis la personne et sa commune
+function titre_candidature(array $d): string {
+    $secteurs = array_values(array_filter(array_map('trim', explode(',', $d['Prestations'] ?? ''))));
+    $titre = 'Réception d’une candidature';
+    if ($secteurs) {
+        $titre .= ' : ' . implode(', ', array_slice($secteurs, 0, 3));
+        if (count($secteurs) > 3) $titre .= ' + ' . (count($secteurs) - 3);
+    }
+    $personne = trim(($d['Prénom'] ?? '') . ' ' . ($d['Nom'] ?? ''));
+    if ($personne !== '') $titre .= ' - ' . $personne;
+    if (($d['Ville'] ?? '') !== '') $titre .= ' (' . $d['Ville'] . ')';
+    return une_ligne($titre, 200);
+}
+
+// Version mise en page du mail de candidature, à partir du texte du formulaire.
+// Styles en ligne et tableaux : les messageries ignorent les feuilles de style.
+function html_candidature(string $corps, array $d, ?array $piece, ?bool $drive): string {
+    $h = function (string $s): string { return htmlspecialchars($s, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8'); };
+    $police = "font-family:Helvetica,Arial,sans-serif;";
+
+    // Le texte libre est mis à part, le reste est découpé en rubriques « --- TITRE --- »
+    $morceaux = explode("\n\nUn mot sur moi :\n", $corps, 2);
+    $mot = trim(preg_replace('/\n\nCV joint : (oui|non)\s*$/u', '', $morceaux[1] ?? ''));
+    if ($mot === '(rien)') $mot = '';
+    $dejaVu = ['Nom', 'Prénom', 'Prestations', 'Situation', 'Téléphone', 'E-mail'];
+    $rubriques = ['Profil' => []];
+    $titre = 'Profil';
+    foreach (explode("\n", $morceaux[0]) as $ligne) {
+        $ligne = trim($ligne);
+        if (preg_match('/^--- (.+) ---$/u', $ligne, $m)) {
+            $t = mb_strtolower($m[1], 'UTF-8');
+            $titre = str_replace('(ht par', '(HT par', mb_strtoupper(mb_substr($t, 0, 1, 'UTF-8'), 'UTF-8') . mb_substr($t, 1, null, 'UTF-8'));
+            $rubriques[$titre] = [];
+        } elseif ($ligne !== '') {
+            $x = explode(' : ', $ligne, 2);
+            if ($titre === 'Profil' && in_array($x[0], $dejaVu, true)) continue;
+            $rubriques[$titre][] = [$x[0], $x[1] ?? ''];
+        }
+    }
+
+    $bloc = function (string $titre, string $contenu) use ($h, $police): string {
+        return '<tr><td style="padding:26px 28px 0;' . $police . '">'
+            . '<div style="font-size:13px;font-weight:bold;letter-spacing:.4px;color:#9A4A2E;border-bottom:2px solid #E7DCC4;padding-bottom:7px;">' . $h($titre) . '</div>'
+            . $contenu . '</td></tr>';
+    };
+    $corpsHtml = '';
+    foreach ($rubriques as $t => $lignes) {
+        if (!$lignes) continue;
+        $tab = '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">';
+        foreach ($lignes as [$nom, $valeur]) {
+            $vide = $valeur === '' || preg_match('/^non (renseigné|précisé)/u', $valeur);
+            $tab .= '<tr><td width="42%" valign="top" style="padding:9px 12px 9px 0;border-bottom:1px solid #EFE7D6;font-size:14px;line-height:20px;color:#5B6353;' . $police . '">' . $h($nom) . '</td>'
+                . '<td valign="top" style="padding:9px 0;border-bottom:1px solid #EFE7D6;font-size:15px;line-height:20px;' . ($vide ? 'color:#8A8A7E;' : 'color:#1E241B;font-weight:bold;') . $police . '">' . $h($valeur === '' ? 'non renseigné' : $valeur) . '</td></tr>';
+        }
+        $corpsHtml .= $bloc($t, $tab . '</table>');
+    }
+    if ($mot !== '') {
+        $corpsHtml .= $bloc('Un mot sur moi', '<div style="padding:12px 0;font-size:15px;line-height:23px;color:#1E241B;">' . nl2br($h($mot)) . '</div>');
+    }
+
+    $personne = trim(($d['Prénom'] ?? '') . ' ' . ($d['Nom'] ?? ''));
+    $situation = str_replace(['Je recherche un emploi salarié'], ['Recherche un emploi salarié'], $d['Situation'] ?? '');
+    $tel = $d['Téléphone'] ?? '';
+    $email = $d['E-mail'] ?? '';
+    $bouton = function (string $lien, string $texte, string $fond, string $couleur) use ($h, $police): string {
+        return '<td style="padding:0 10px 10px 0;"><a href="' . $h($lien) . '" style="display:inline-block;background:' . $fond . ';color:' . $couleur . ';border:1px solid #3F4E3A;border-radius:6px;padding:11px 16px;font-size:15px;font-weight:bold;text-decoration:none;' . $police . '">' . $h($texte) . '</a></td>';
+    };
+    $boutons = '';
+    if ($tel !== '') $boutons .= $bouton('tel:' . preg_replace('/[^0-9+]/', '', $tel), 'Appeler le ' . $tel, '#3F4E3A', '#FFFFFF');
+    if (filter_var($email, FILTER_VALIDATE_EMAIL)) {
+        $boutons .= $bouton('mailto:' . $email . '?subject=' . rawurlencode('Votre candidature chez Base Arrière'), 'Répondre par e-mail', '#FFFFFF', '#3F4E3A');
+    }
+
+    $cv = $piece ? 'CV en pièce jointe : ' . $piece['nom'] : 'Pas de CV joint';
+    $pied = 'Candidature envoyée depuis basearriere.com le ' . date('d/m/Y à H:i') . '.';
+    if ($drive === true) $pied .= ' Ajoutée au tableau de suivi (Google Drive).';
+    $alerte = $drive === false
+        ? '<tr><td style="padding:20px 28px 0;"><div style="background:#FBE9E2;color:#8E2F16;border-radius:6px;padding:12px 14px;font-size:14px;line-height:20px;' . $police . '"><strong>Non ajoutée au tableau de suivi.</strong> À recopier à la main.</div></td></tr>' : '';
+
+    return '<!DOCTYPE html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light"><title>Candidature</title></head>'
+        . '<body style="margin:0;padding:0;background:#F1E9D8;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background:#F1E9D8;"><tr><td align="center" style="padding:24px 12px;">'
+        . '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="max-width:620px;background:#FFFFFF;border-radius:10px;overflow:hidden;">'
+        . '<tr><td style="background:#2E3A2B;padding:26px 28px;' . $police . '">'
+        . '<div style="font-size:14px;line-height:20px;color:#E4CF9F;">Réception d’une candidature</div>'
+        . '<div style="font-size:25px;line-height:31px;font-weight:bold;color:#FFFFFF;padding-top:6px;">' . $h($d['Prestations'] ?? '') . '</div>'
+        . '<div style="font-size:17px;line-height:24px;color:#FFFFFF;padding-top:8px;">' . $h($personne) . (($d['Ville'] ?? '') !== '' ? ', ' . $h($d['Ville']) : '') . '</div>'
+        . '</td></tr>'
+        . '<tr><td style="background:#F7F1E4;padding:14px 28px;font-size:15px;line-height:22px;color:#1E241B;' . $police . '"><strong>' . $h($situation) . '</strong><br>' . $h($cv) . '</td></tr>'
+        . '<tr><td style="padding:22px 28px 0;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr>' . $boutons . '</tr></table>'
+        . ($email !== '' ? '<div style="font-size:14px;line-height:20px;color:#5B6353;' . $police . '">' . $h($email) . '</div>' : '') . '</td></tr>'
+        . $alerte . $corpsHtml
+        . '<tr><td style="padding:26px 28px;font-size:12px;line-height:18px;color:#6B7163;' . $police . '">' . $h($pied) . '</td></tr>'
+        . '</table></td></tr></table></body></html>';
+}
+
 if (($_SERVER['REQUEST_METHOD'] ?? '') !== 'POST') {
     http_response_code(405);
     repondre(false, 'methode', 'Méthode non autorisée.');
@@ -105,6 +200,7 @@ if ($sujet === '' || $corps === '') {
     repondre(false, 'contenu', 'Le message est vide. Vérifiez le formulaire.');
 }
 $sujet = 'Site Base Arrière : ' . $sujet;
+$texteFormulaire = $corps;
 $corps .= "\n\n--\nEnvoyé depuis le formulaire du site basearriere.com le " . date('d/m/Y à H:i') . '.';
 
 // CV joint : facultatif
@@ -147,6 +243,13 @@ $drive = enregistrer_drive($f, $donnees, $corps, $piece);
 if ($drive === true)  $corps .= "\nAjouté au tableau de suivi (Google Drive).";
 if ($drive === false) $corps .= "\nATTENTION : non ajouté au tableau de suivi. À recopier à la main.";
 
+// Candidature : titre avec le secteur, et version mise en page en plus du texte
+$html = '';
+if ($f === 'candidature' && $donnees) {
+    $sujet = titre_candidature($donnees);
+    $html = html_candidature($texteFormulaire, $donnees, $piece, $drive);
+}
+
 // En-têtes
 $entetes = [
     'From: ' . entete_utf8(NOM_EXPEDITEUR) . ' <' . EXPEDITEUR . '>',
@@ -157,13 +260,24 @@ if ($email !== '' && filter_var($email, FILTER_VALIDATE_EMAIL)) {
     $entetes[] = 'Reply-To: ' . $email; // « Répondre » écrit directement à la personne
 }
 
+// Texte seul, ou texte + version mise en page (la messagerie choisit)
+$typeContenu = 'Content-Type: text/plain; charset=UTF-8';
+$codage = 'Content-Transfer-Encoding: base64';
+$contenu = chunk_split(base64_encode($corps));
+if ($html !== '') {
+    $limiteTexte = 'ba_t_' . bin2hex(random_bytes(12));
+    $contenu = "--$limiteTexte\r\n$typeContenu\r\n$codage\r\n\r\n$contenu\r\n"
+        . "--$limiteTexte\r\nContent-Type: text/html; charset=UTF-8\r\n$codage\r\n\r\n" . chunk_split(base64_encode($html)) . "\r\n"
+        . "--$limiteTexte--\r\n";
+    $typeContenu = 'Content-Type: multipart/alternative; boundary="' . $limiteTexte . '"';
+    $codage = '';
+}
+$enTeteContenu = $typeContenu . ($codage !== '' ? "\r\n" . $codage : '');
+
 if ($piece) {
     $limite = 'ba_' . bin2hex(random_bytes(12));
     $entetes[] = 'Content-Type: multipart/mixed; boundary="' . $limite . '"';
-    $message  = "--$limite\r\n";
-    $message .= "Content-Type: text/plain; charset=UTF-8\r\n";
-    $message .= "Content-Transfer-Encoding: base64\r\n\r\n";
-    $message .= chunk_split(base64_encode($corps)) . "\r\n";
+    $message  = "--$limite\r\n$enTeteContenu\r\n\r\n$contenu\r\n";
     $message .= "--$limite\r\n";
     $message .= 'Content-Type: ' . $piece['type'] . '; name="' . $piece['nom'] . "\"\r\n";
     $message .= "Content-Transfer-Encoding: base64\r\n";
@@ -171,9 +285,8 @@ if ($piece) {
     $message .= chunk_split(base64_encode($piece['data'])) . "\r\n";
     $message .= "--$limite--\r\n";
 } else {
-    $entetes[] = 'Content-Type: text/plain; charset=UTF-8';
-    $entetes[] = 'Content-Transfer-Encoding: base64';
-    $message = chunk_split(base64_encode($corps));
+    $entetes[] = $enTeteContenu;
+    $message = $contenu;
 }
 
 $ok = mail($f === 'candidature' ? DESTINATAIRE_CANDIDATURES : DESTINATAIRE, entete_utf8($sujet), $message, implode("\r\n", $entetes), '-f' . EXPEDITEUR);
