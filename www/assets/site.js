@@ -319,8 +319,8 @@ const ZK = {
         else if (ctrl.type === "email" && ctrl.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ctrl.value)) msg = "Vérifiez l’adresse e-mail.";
         else if (ctrl.name === "tel" && ctrl.value.replace(/\D/g,"").length < 9) msg = "Indiquez un numéro complet.";
         else if (ctrl.name === "cp" && !/^\d{5}$/.test(ctrl.value.trim())) msg = "Indiquez un code postal à 5 chiffres.";
-        else if (ctrl.name === "siret" && ctrl.value.replace(/\D/g,"").length !== 14) msg = "Un numéro SIRET compte 14 chiffres.";
-        else if (/^tarif_/.test(ctrl.name) && !/^\d{1,3}([.,]\d{1,2})?$/.test(ctrl.value.trim())) msg = "Indiquez un montant, par exemple 18 ou 18,50.";
+        else if (ctrl.name === "siret" && ctrl.value.trim() && ctrl.value.replace(/\D/g,"").length !== 14) msg = "Un numéro SIRET compte 14 chiffres.";
+        else if (/^tarif_/.test(ctrl.name) && ctrl.value.trim() && !/^\d{1,3}([.,]\d{1,2})?$/.test(ctrl.value.trim())) msg = "Indiquez un montant, par exemple 18 ou 18,50.";
         ctrl.setAttribute("aria-invalid", msg ? "true" : "false");
         signaler(ctrl, msg, err);
       });
@@ -354,15 +354,19 @@ const ZK = {
         "Références : " + fd.get("references"),
         "Situation : " + fd.get("statut")
       ];
+      const emploi = /salarié|deux/.test(fd.get("statut")), deux = /deux/.test(fd.get("statut"));
+      const temps = emploi ? fd.getAll("temps").join(", ") : "", debut = emploi && fd.get("debut") ? fd.get("debut").split("-").reverse().join("/") : "";
+      if (emploi) lignes.push("", "--- EMPLOI RECHERCHÉ ---", "Temps de travail : " + temps, "Disponible à partir du : " + (debut || "non précisé"));
       if (!/salarié/.test(fd.get("statut"))) {
         const siret = (fd.get("siret") || "").replace(/\D/g, "");
         lignes.push("", "--- ENTREPRISE ---",
           "Nom : " + (fd.get("entreprise") || "non précisé"),
-          "SIRET : " + (/crée/.test(fd.get("statut")) ? "création en cours" : siret),
+          "SIRET : " + (/crée/.test(fd.get("statut")) ? "création en cours" : siret || "non renseigné"),
           "Déclaré(e) SAP : " + fd.get("sap") + (fd.get("sap") === "Oui" ? ", n° " + fd.get("sap_numero") : ""));
         if (fd.get("sap") === "Oui") lignes.push("Activités déclarées : " + (fd.get("sap_activites") || "non précisées"));
-        lignes.push("Assurance RC pro : " + fd.get("rcpro"), "Facture la TVA : " + fd.get("tva"), "", "--- TARIFS (HT par heure) ---");
-        form.querySelectorAll("[data-tarif]:not([hidden])").forEach(function(c){ lignes.push(c.dataset.tarif + " : " + c.querySelector("input").value.trim() + " €"); });
+        if (!deux) lignes.push("Assurance RC pro : " + fd.get("rcpro"), "Facture la TVA : " + fd.get("tva"));
+        lignes.push("", "--- TARIFS (HT par heure) ---");
+        form.querySelectorAll("[data-tarif]:not([hidden])").forEach(function(c){ lignes.push(c.dataset.tarif + " : " + (c.querySelector("input").value.trim() ? c.querySelector("input").value.trim() + " €" : "non renseigné")); });
         lignes.push("Soir, nuit, dimanche, fériés : " + (fd.get("majoration") || "non précisé"), "Frais de déplacement : " + (fd.get("deplacement") || "non précisés"));
       }
       form.querySelectorAll(".questionnaire:not([hidden])").forEach(function(qz){
@@ -381,10 +385,10 @@ const ZK = {
       const donnees = {
         "Nom": fd.get("nom"), "Prénom": fd.get("prenom"), "Téléphone": fd.get("tel"), "E-mail": fd.get("email"),
         "Adresse": fd.get("adresse"), "Code postal": fd.get("cp"), "Ville": fd.get("commune"),
-        "Situation": fd.get("statut"), "Entreprise": si(independant, "entreprise"),
+        "Situation": fd.get("statut"), "Temps de travail": temps, "Disponible à partir du": debut, "Entreprise": si(independant && !deux, "entreprise"),
         "SIRET": si(independant && !/crée/.test(fd.get("statut")), "siret").replace(/\D/g, ""),
         "SAP": si(independant, "sap"), "Numéro SAP": si(sapOui, "sap_numero"), "Activités SAP": si(sapOui, "sap_activites"),
-        "RC pro": si(independant, "rcpro"), "TVA": si(independant, "tva"),
+        "RC pro": si(independant && !deux, "rcpro"), "TVA": si(independant && !deux, "tva"),
         "Prestations": metiers.join(", "), "Zones": zones.join(", "), "Disponibilités": dispos.join(", "),
         "Heures par semaine": fd.get("heures") || "", "Déplacements": fd.get("vehicule"), "Références": fd.get("references"),
         "Majorations": si(independant, "majoration"), "Frais de déplacement": si(independant, "deplacement")
@@ -647,7 +651,8 @@ const ZK = {
   ];
   var CANDIDATURE = [
     {q:"Quelle est votre situation ?", c:["select[name=statut]"]},
-    {q:"Quelles prestations proposez-vous ?", aide:"Plusieurs choix possibles.", c:["[data-groupe=metiers]"]},
+    {q:"Quel emploi recherchez-vous ?", c:["input[name=temps]", "input[name=debut]"], duo:true},
+    {q:"Quels métiers vous intéressent ?", aide:"Plusieurs choix possibles.", c:["[data-groupe=metiers]"]},
     {q:"Parlez-nous de votre entreprise.", aide:"La déclaration SAP est indispensable avant une première mission. Si vous ne l’avez pas encore, la démarche est gratuite et se fait en ligne.", c:["input[name=entreprise]", "input[name=siret]", "select[name=sap]", "input[name=sap_numero]", "input[name=sap_activites]", "input[name=rcpro]", "input[name=tva]"], duo:true},
     {q:"Quels sont vos tarifs ?", aide:"C’est vous qui les fixez. Indiquez votre prix hors taxes pour une heure.", c:["input[name=tarif_menage]", "input[name=tarif_repassage]", "input[name=tarif_grandmenage]", "input[name=tarif_garde]", "input[name=tarif_scolaire]", "input[name=tarif_admin]", "input[name=tarif_info]", "input[name=tarif_jardin]", "input[name=tarif_bricolage]", "input[name=majoration]", "input[name=deplacement]"], duo:true},
     {q:"Quelques questions sur votre expérience.", c:[".questionnaire"], sous:".questionnaire:not([hidden]) .question"},
@@ -664,8 +669,8 @@ const ZK = {
     if (ctrl.type === "email" && ctrl.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ctrl.value)) return "Vérifiez l’adresse e-mail.";
     if (ctrl.name === "tel" && ctrl.value.replace(/\D/g,"").length < 9) return "Indiquez un numéro complet.";
     if (ctrl.name === "cp" && !/^\d{5}$/.test(ctrl.value.trim())) return "Indiquez un code postal à 5 chiffres.";
-    if (ctrl.name === "siret" && ctrl.value.replace(/\D/g,"").length !== 14) return "Un numéro SIRET compte 14 chiffres.";
-    if (/^tarif_/.test(ctrl.name) && !/^\d{1,3}([.,]\d{1,2})?$/.test(ctrl.value.trim())) return "Indiquez un montant, par exemple 18 ou 18,50.";
+    if (ctrl.name === "siret" && ctrl.value.trim() && ctrl.value.replace(/\D/g,"").length !== 14) return "Un numéro SIRET compte 14 chiffres.";
+    if (/^tarif_/.test(ctrl.name) && ctrl.value.trim() && !/^\d{1,3}([.,]\d{1,2})?$/.test(ctrl.value.trim())) return "Indiquez un montant, par exemple 18 ou 18,50.";
     return "";
   }
   function verifierEtape(bloc){
@@ -802,15 +807,18 @@ const ZK = {
     // Les questions sur l'entreprise et les tarifs ne concernent que les indépendant(e)s
     var statut = f.querySelector("select[name=statut]"), sap = f.querySelector("select[name=sap]");
     var majAffichage = function(){
-      var salarie = /salarié/.test(statut.value), creation = /crée/.test(statut.value);
+      var salarie = /salarié/.test(statut.value), creation = /crée/.test(statut.value), deux = /deux/.test(statut.value);
       var coches = Array.prototype.map.call(f.querySelectorAll("input[name=metiers]:checked"), function(x){ return x.value; });
-      f.querySelector("[data-salarie]").hidden = !salarie;
+      f.querySelectorAll("[data-emploi]").forEach(function(c){ c.hidden = !(salarie || deux); });
       f.querySelectorAll("[data-independant]").forEach(function(c){
         c.hidden = salarie
+          || (c.hasAttribute("data-installe") && deux)
           || (c.hasAttribute("data-siret") && creation)
           || (c.hasAttribute("data-sap-oui") && sap.value !== "Oui")
           || (c.hasAttribute("data-tarif") && coches.indexOf(c.dataset.tarif) === -1);
       });
+      // « Les deux » : la personne n'a pas forcément d'entreprise, SIRET et tarifs restent facultatifs
+      f.querySelectorAll("[data-siret] input, [data-tarif] input").forEach(function(x){ x.required = !deux; });
     };
     f.addEventListener("change", majAffichage);
     f.addEventListener("reset", function(){ setTimeout(majAffichage, 0); });

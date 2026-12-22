@@ -7,6 +7,7 @@ const STATUTS = ['À traiter', 'Contacté', 'En attente', 'Retenu', 'Refusé'];
 const SUIVI = ['Statut', 'Suivi par', 'Notes'];
 const ONGLETS = {
   candidature: { nom: 'Candidatures site', colonnes: ['Nom', 'Prénom', 'Téléphone', 'E-mail', 'Ville', 'Situation',
+    'Temps de travail', 'Disponible à partir du',
     'Prestations', 'Zones', 'SAP', 'Numéro SAP', 'Activités SAP', 'SIRET', 'Entreprise', 'RC pro', 'TVA',
     '€ HT/h Ménage', '€ HT/h Repassage', '€ HT/h Grand ménage', '€ HT/h Garde d’enfants', '€ HT/h Soutien scolaire',
     '€ HT/h Aide administrative', '€ HT/h Assistance informatique', '€ HT/h Jardinage', '€ HT/h Petit bricolage',

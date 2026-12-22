@@ -131,6 +131,16 @@
   </div>
 
   <div class="section">
+    <div class="wrap">
+      <h2>Salarié(e) ou indépendant(e)&nbsp;: les deux sont possibles</h2>
+      <dl class="atouts">
+        <div><dt>Vous cherchez un emploi</dt><dd>Un contrat de travail, un temps plein ou partiel selon les postes, et un planning organisé par secteur. Base Arrière est votre employeur.</dd></div>
+        <div><dt>Vous êtes à votre compte</dt><dd>Vous fixez vos tarifs, vous gardez vos clients et vous acceptez ou refusez chaque mission. La déclaration SAP est indispensable avant la première.</dd></div>
+      </dl>
+    </div>
+  </div>
+
+  <div class="section">
     <div class="wrap parcours">
       <div class="parcours-intro">
         <h2>Comment se passe le recrutement&nbsp;?</h2>
@@ -150,8 +160,8 @@
     <div class="wrap">
       <div class="contact">
         <div>
-          <h2>Proposer mes services</h2>
-          <p class="doux">Vous êtes à votre compte et vous fixez vos tarifs&nbsp;: dites-nous ce que vous proposez, où et à quel prix. Comptez environ 5 minutes. Nous étudions chaque réponse.</p>
+          <h2>Déposer ma candidature</h2>
+          <p class="doux">Salarié(e) ou à votre compte&nbsp;: les questions s’adaptent à votre situation. Comptez environ 5 minutes. Nous étudions chaque candidature.</p>
         </div>
         <form class="candidature" novalidate>
           <div class="champs">
@@ -162,7 +172,7 @@
             <div class="champ large"><label for="c-adresse">Adresse</label><input id="c-adresse" name="adresse" autocomplete="street-address" required placeholder="Numéro et rue"><span class="erreur" aria-live="polite"></span></div>
             <div class="champ"><label for="c-cp">Code postal</label><input id="c-cp" name="cp" autocomplete="postal-code" inputmode="numeric" maxlength="5" required placeholder="97410"><span class="erreur" aria-live="polite"></span></div>
             <div class="champ"><label for="c-commune">Ville</label><input id="c-commune" name="commune" autocomplete="address-level2" required placeholder="Saint-Pierre"><span class="erreur" aria-live="polite"></span></div>
-            <fieldset class="champ large"><legend>Les prestations que vous proposez <span class="doux">(plusieurs choix possibles)</span></legend>
+            <fieldset class="champ large"><legend>Vos métiers <span class="doux">(plusieurs choix possibles)</span></legend>
               <div class="choix" data-groupe="metiers">
                 <label><input type="checkbox" name="metiers" value="Ménage">Ménage</label>
                 <label><input type="checkbox" name="metiers" value="Repassage">Repassage</label>
@@ -198,12 +208,15 @@
             <div class="champ large"><label for="c-statut">Votre situation</label>
               <select id="c-statut" name="statut" required>
                 <option value="">Choisissez</option>
+                <option>Je recherche un emploi salarié</option>
                 <option>Je suis à mon compte (micro-entreprise ou autre)</option>
                 <option>Je crée mon entreprise</option>
-                <option>Je recherche un emploi salarié</option>
-              </select><span class="erreur" aria-live="polite"></span>
-              <p class="doux petit" data-salarie hidden style="margin:10px 0 0">Aujourd’hui, nous travaillons avec des indépendants. Laissez-nous vos coordonnées&nbsp;: nous vous écrirons si nous ouvrons un poste salarié.</p></div>
-            <div class="champ" data-independant><label for="c-entreprise">Nom de l’entreprise <span class="doux">(facultatif)</span></label><input id="c-entreprise" name="entreprise" autocomplete="organization" maxlength="120"><span class="erreur" aria-live="polite"></span></div>
+                <option>Les deux m’intéressent</option>
+              </select><span class="erreur" aria-live="polite"></span></div>
+            <fieldset class="champ large" data-emploi hidden><legend>Temps de travail souhaité <span class="doux">(plusieurs choix possibles)</span></legend>
+              <div class="choix" data-obligatoire="Merci de répondre à cette question."><label><input type="checkbox" name="temps" value="Temps plein">Temps plein</label><label><input type="checkbox" name="temps" value="Temps partiel">Temps partiel</label><label><input type="checkbox" name="temps" value="Quelques heures par semaine">Quelques heures par semaine</label></div><span class="erreur" aria-live="polite"></span></fieldset>
+            <div class="champ large" data-emploi hidden><label for="c-debut">Disponible à partir du <span class="doux">(facultatif)</span></label><input id="c-debut" name="debut" type="date"><span class="erreur" aria-live="polite"></span></div>
+            <div class="champ" data-independant data-installe><label for="c-entreprise">Nom de l’entreprise <span class="doux">(facultatif)</span></label><input id="c-entreprise" name="entreprise" autocomplete="organization" maxlength="120"><span class="erreur" aria-live="polite"></span></div>
             <div class="champ" data-independant data-siret><label for="c-siret">Numéro SIRET <span class="doux">(14 chiffres)</span></label><input id="c-siret" name="siret" inputmode="numeric" autocomplete="off" maxlength="18" required><span class="erreur" aria-live="polite"></span></div>
             <div class="champ large" data-independant><label for="c-sap">Êtes-vous déclaré(e) en services à la personne (SAP)&nbsp;?</label>
               <select id="c-sap" name="sap" required>
@@ -214,9 +227,9 @@
               </select><span class="erreur" aria-live="polite"></span></div>
             <div class="champ" data-independant data-sap-oui hidden><label for="c-sapnum">Numéro de déclaration SAP</label><input id="c-sapnum" name="sap_numero" autocomplete="off" maxlength="40" required><span class="erreur" aria-live="polite"></span></div>
             <div class="champ" data-independant data-sap-oui hidden><label for="c-sapact">Activités déclarées <span class="doux">(facultatif)</span></label><input id="c-sapact" name="sap_activites" maxlength="200"><span class="erreur" aria-live="polite"></span></div>
-            <fieldset class="champ large" data-independant><legend>Avez-vous une assurance responsabilité civile professionnelle&nbsp;?</legend>
+            <fieldset class="champ large" data-independant data-installe><legend>Avez-vous une assurance responsabilité civile professionnelle&nbsp;?</legend>
               <div class="choix" data-obligatoire="Merci de répondre à cette question."><label><input type="radio" name="rcpro" value="Oui">Oui</label><label><input type="radio" name="rcpro" value="En cours">En cours</label><label><input type="radio" name="rcpro" value="Non">Non</label></div><span class="erreur" aria-live="polite"></span></fieldset>
-            <fieldset class="champ large" data-independant><legend>Facturez-vous la TVA&nbsp;?</legend>
+            <fieldset class="champ large" data-independant data-installe><legend>Facturez-vous la TVA&nbsp;?</legend>
               <div class="choix" data-obligatoire="Merci de répondre à cette question."><label><input type="radio" name="tva" value="Oui">Oui</label><label><input type="radio" name="tva" value="Non, franchise en base">Non, franchise en base</label></div><span class="erreur" aria-live="polite"></span></fieldset>
             <div class="champ" data-independant data-tarif="Ménage" hidden><label for="c-tarif-menage">Ménage <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-menage" name="tarif_menage" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
             <div class="champ" data-independant data-tarif="Repassage" hidden><label for="c-tarif-repassage">Repassage <span class="doux">(€ HT par heure)</span></label><input id="c-tarif-repassage" name="tarif_repassage" inputmode="decimal" autocomplete="off" maxlength="6" required><span class="erreur" aria-live="polite"></span></div>
@@ -420,6 +433,6 @@
   </div>
   <button type="button" class="chat-bouton" id="chat-bouton" aria-expanded="false" aria-controls="chat-panneau"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M21 11.5a8.4 8.4 0 0 1-9 8.4 9 9 0 0 1-3.8-.8L3 20.5l1.5-4.6A8.4 8.4 0 1 1 21 11.5Z"/><path d="M8 11.5h.01M12 11.5h.01M16 11.5h.01" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg><span class="chat-libelle">Une question&nbsp;?</span></button>
 </div>
-<script src="/assets/site.js?v=e7405dc6" defer></script>
+<script src="/assets/site.js?v=e71e3dde" defer></script>
 </body>
 </html>
