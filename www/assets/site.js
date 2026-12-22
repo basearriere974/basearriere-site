@@ -174,7 +174,7 @@ const ZK = {
     const r = form.querySelector(".retour");
     r.textContent = texte; r.classList.toggle("alerte", !!alerte); r.classList.add("visible");
   }
-  function envoyer(form, sujet, corps, merci){
+  function envoyer(form, sujet, corps, merci, donnees){
     const bouton = form.querySelector("button[type=submit]");
     if (form.dataset.mode !== "serveur") {
       afficherRetour(form, "Votre messagerie s’ouvre avec votre message déjà rédigé. Il vous suffit de l’envoyer. Si rien ne s’ouvre, appelez-nous.");
@@ -185,6 +185,7 @@ const ZK = {
     fd.append("formulaire", form.dataset.cle);
     fd.append("sujet", sujet);
     fd.append("corps", corps);
+    fd.append("donnees", JSON.stringify(donnees || {})); // une clé par colonne du tableau de suivi
     fd.append("email", (form.querySelector("input[name=email]") || {}).value || "");
     fd.append("captcha", form.querySelector("input[name=captcha]").value);
     fd.append("site_web", form.querySelector("input[name=site_web]").value);
@@ -271,7 +272,11 @@ const ZK = {
         "Urgent : " + (d.urgent ? "OUI" : "non"), "", "Besoin :", d.message || "(non précisé)"
       ].join("\r\n");
       const sujet = (d.urgent ? "URGENT - " : "") + "Demande : " + d.service + " (" + d.commune + ")" + (d.date ? " le " + d.date.split("-").reverse().join("/") : "");
-      envoyer(form, sujet, corps, "Merci, votre demande est bien envoyée. Nous vous rappelons rapidement pour convenir d’un rendez-vous.");
+      envoyer(form, sujet, corps, "Merci, votre demande est bien envoyée. Nous vous rappelons rapidement pour convenir d’un rendez-vous.", {
+        "Nom": d.nom, "Téléphone": d.tel, "E-mail": d.email || "", "Commune": d.commune, "Service": d.service,
+        "Urgent": d.urgent ? "OUI" : "", "Date souhaitée": d.date ? d.date.split("-").reverse().join("/") : "",
+        "Heure souhaitée": d.heure || "", "Démarches": demarches.join(", "), "Besoin": d.message || ""
+      });
     });
   });
 
@@ -298,11 +303,14 @@ const ZK = {
       // Champs simples
       form.querySelectorAll(".champs .champ:not(.questionnaire):not(.mode-serveur)").forEach(function(c){
         const err = c.querySelector(":scope > .erreur"); if (!err) return;
+        if (c.hidden) { err.textContent = ""; return; }
         if (c.tagName === "FIELDSET") {
           const vide = !c.querySelector("input:checked");
           let msgG = "";
           if (vide && c.querySelector('[data-groupe="metiers"]')) msgG = "Choisissez au moins un métier.";
           if (vide && c.querySelector('[data-groupe="zones"]')) msgG = "Choisissez au moins une zone.";
+          const oblig = c.querySelector("[data-obligatoire]");
+          if (vide && oblig) msgG = oblig.dataset.obligatoire;
           signaler(c.querySelector("input"), msgG, err);
           return;
         }
@@ -311,6 +319,8 @@ const ZK = {
         else if (ctrl.type === "email" && ctrl.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ctrl.value)) msg = "Vérifiez l’adresse e-mail.";
         else if (ctrl.name === "tel" && ctrl.value.replace(/\D/g,"").length < 9) msg = "Indiquez un numéro complet.";
         else if (ctrl.name === "cp" && !/^\d{5}$/.test(ctrl.value.trim())) msg = "Indiquez un code postal à 5 chiffres.";
+        else if (ctrl.name === "siret" && ctrl.value.trim() && ctrl.value.replace(/\D/g,"").length !== 14) msg = "Un numéro SIRET compte 14 chiffres.";
+        else if (/^tarif_/.test(ctrl.name) && ctrl.value.trim() && !/^\d{1,3}([.,]\d{1,2})?$/.test(ctrl.value.trim())) msg = "Indiquez un montant, par exemple 18 ou 18,50.";
         ctrl.setAttribute("aria-invalid", msg ? "true" : "false");
         signaler(ctrl, msg, err);
       });
@@ -325,8 +335,7 @@ const ZK = {
       });
       const cb = form.querySelector("input[name=rgpd]"), errCb = form.querySelector(".erreur-rgpd");
       const champCv = form.querySelector("input[name=cv]");
-      if (form.dataset.mode === "serveur" && !champCv.files.length) signaler(champCv, "Joignez votre CV pour envoyer votre candidature.", champCv.closest(".champ").querySelector(".erreur"));
-      else if (!verifierCv(form)) signaler(form.querySelector("input[name=cv]"), form.querySelector("input[name=cv]").closest(".champ").querySelector(".erreur").textContent, form.querySelector("input[name=cv]").closest(".champ").querySelector(".erreur"));
+      if (!verifierCv(form)) { const errCv = champCv.closest(".champ").querySelector(".erreur"); signaler(champCv, errCv.textContent, errCv); }
       if (!verifierCaptcha(form)) signaler(form.querySelector("input[name=captcha]"), form.querySelector(".verif .erreur").textContent, form.querySelector(".verif .erreur"));
       signaler(cb, cb.checked ? "" : "Cochez cette case pour que nous puissions étudier votre candidature.", errCb);
       if (premier) { premier.focus(); premier.scrollIntoView({block:"center", behavior:"smooth"}); return; }
@@ -338,11 +347,28 @@ const ZK = {
         "Téléphone : " + fd.get("tel"), "E-mail : " + fd.get("email"),
         "Adresse : " + fd.get("adresse") + ", " + fd.get("cp") + " " + fd.get("commune"),
         "Zones d’intervention : " + zones.join(", "),
-        "Métiers : " + metiers.join(", "),
+        "Prestations : " + metiers.join(", "),
         "Disponibilités : " + (dispos.join(", ") || "non précisées"),
-        "Situation : " + fd.get("statut"),
-        "Déclaré(e) SAP : " + fd.get("sap")
+        "Heures par semaine : " + (fd.get("heures") || "non précisées"),
+        "Déplacements : " + fd.get("vehicule"),
+        "Références : " + fd.get("references"),
+        "Situation : " + fd.get("statut")
       ];
+      const emploi = /salarié|deux/.test(fd.get("statut")), deux = /deux/.test(fd.get("statut"));
+      const temps = emploi ? fd.getAll("temps").join(", ") : "", debut = emploi && fd.get("debut") ? fd.get("debut").split("-").reverse().join("/") : "";
+      if (emploi) lignes.push("", "--- EMPLOI RECHERCHÉ ---", "Temps de travail : " + temps, "Disponible à partir du : " + (debut || "non précisé"));
+      if (!/salarié/.test(fd.get("statut"))) {
+        const siret = (fd.get("siret") || "").replace(/\D/g, "");
+        lignes.push("", "--- ENTREPRISE ---",
+          "Nom : " + (fd.get("entreprise") || "non précisé"),
+          "SIRET : " + (/crée/.test(fd.get("statut")) ? "création en cours" : siret || "non renseigné"),
+          "Déclaré(e) SAP : " + fd.get("sap") + (fd.get("sap") === "Oui" ? ", n° " + fd.get("sap_numero") : ""));
+        if (fd.get("sap") === "Oui") lignes.push("Activités déclarées : " + (fd.get("sap_activites") || "non précisées"));
+        if (!deux) lignes.push("Assurance RC pro : " + fd.get("rcpro"), "Facture la TVA : " + fd.get("tva"));
+        lignes.push("", "--- TARIFS (HT par heure) ---");
+        form.querySelectorAll("[data-tarif]:not([hidden])").forEach(function(c){ lignes.push(c.dataset.tarif + " : " + (c.querySelector("input").value.trim() ? c.querySelector("input").value.trim() + " €" : "non renseigné")); });
+        lignes.push("Soir, nuit, dimanche, fériés : " + (fd.get("majoration") || "non précisé"), "Frais de déplacement : " + (fd.get("deplacement") || "non précisés"));
+      }
       form.querySelectorAll(".questionnaire:not([hidden])").forEach(function(qz){
         lignes.push("", "--- " + qz.querySelector("h3").textContent.replace(/^Questions : /, "").toUpperCase() + " ---");
         qz.querySelectorAll(".question").forEach(function(qq){
@@ -352,10 +378,24 @@ const ZK = {
         });
       });
       lignes.push("", "Un mot sur moi :", fd.get("experience") || "(rien)");
-      if (form.dataset.mode !== "serveur") lignes.push("", "(Pensez à joindre votre CV à ce message.)");
+      if (form.dataset.mode !== "serveur") lignes.push("", "(Vous pouvez joindre votre CV à ce message.)");
       else lignes.push("", "CV joint : " + (form.querySelector("input[name=cv]").files.length ? "oui" : "non"));
+      const independant = !/salarié/.test(fd.get("statut")), sapOui = independant && fd.get("sap") === "Oui";
+      const si = function(condition, nom){ return condition ? (fd.get(nom) || "") : ""; };
+      const donnees = {
+        "Nom": fd.get("nom"), "Prénom": fd.get("prenom"), "Téléphone": fd.get("tel"), "E-mail": fd.get("email"),
+        "Adresse": fd.get("adresse"), "Code postal": fd.get("cp"), "Ville": fd.get("commune"),
+        "Situation": fd.get("statut"), "Temps de travail": temps, "Disponible à partir du": debut, "Entreprise": si(independant && !deux, "entreprise"),
+        "SIRET": si(independant && !/crée/.test(fd.get("statut")), "siret").replace(/\D/g, ""),
+        "SAP": si(independant, "sap"), "Numéro SAP": si(sapOui, "sap_numero"), "Activités SAP": si(sapOui, "sap_activites"),
+        "RC pro": si(independant && !deux, "rcpro"), "TVA": si(independant && !deux, "tva"),
+        "Prestations": metiers.join(", "), "Zones": zones.join(", "), "Disponibilités": dispos.join(", "),
+        "Heures par semaine": fd.get("heures") || "", "Déplacements": fd.get("vehicule"), "Références": fd.get("references"),
+        "Majorations": si(independant, "majoration"), "Frais de déplacement": si(independant, "deplacement")
+      };
+      if (independant) form.querySelectorAll("[data-tarif]:not([hidden])").forEach(function(c){ donnees["€ HT/h " + c.dataset.tarif] = c.querySelector("input").value.trim().replace(".", ","); });
       const sujet = "Candidature : " + fd.get("prenom") + " " + fd.get("nom") + " - " + metiers.join(", ") + " (" + fd.get("commune") + ")";
-      envoyer(form, sujet, lignes.join("\n"), "Merci, votre candidature est bien envoyée. Nous vous répondons dans les meilleurs délais.");
+      envoyer(form, sujet, lignes.join("\n"), "Merci, votre candidature est bien envoyée. Nous vous répondons dans les meilleurs délais.", donnees);
     });
   });
 
@@ -610,15 +650,18 @@ const ZK = {
     {q:"C’est presque fini.", aide:"Relisez si besoin, puis envoyez : nous vous rappelons rapidement.", c:[".verif", ".consentement:not(.large-urgence)", ".erreur-rgpd"]}
   ];
   var CANDIDATURE = [
-    {q:"Vous êtes prestataire indépendant(e), ou vous recherchez un contrat de travail ?", c:["select[name=statut]", "select[name=sap]"]},
-    {q:"Quel métier vous intéresse ?", aide:"Plusieurs choix possibles.", c:["[data-groupe=metiers]"]},
+    {q:"Quelle est votre situation ?", c:["select[name=statut]"]},
+    {q:"Quel emploi recherchez-vous ?", c:["input[name=temps]", "input[name=debut]"], duo:true},
+    {q:"Quels métiers vous intéressent ?", aide:"Plusieurs choix possibles.", c:["[data-groupe=metiers]"]},
+    {q:"Parlez-nous de votre entreprise.", aide:"La déclaration SAP est indispensable avant une première mission. Si vous ne l’avez pas encore, la démarche est gratuite et se fait en ligne.", c:["input[name=entreprise]", "input[name=siret]", "select[name=sap]", "input[name=sap_numero]", "input[name=sap_activites]", "input[name=rcpro]", "input[name=tva]"], duo:true},
+    {q:"Quels sont vos tarifs ?", aide:"C’est vous qui les fixez. Indiquez votre prix hors taxes pour une heure.", c:["input[name=tarif_menage]", "input[name=tarif_repassage]", "input[name=tarif_grandmenage]", "input[name=tarif_garde]", "input[name=tarif_scolaire]", "input[name=tarif_admin]", "input[name=tarif_info]", "input[name=tarif_jardin]", "input[name=tarif_bricolage]", "input[name=majoration]", "input[name=deplacement]"], duo:true},
     {q:"Quelques questions sur votre expérience.", c:[".questionnaire"], sous:".questionnaire:not([hidden]) .question"},
-    {q:"Quand êtes-vous disponible ?", aide:"Facultatif, plusieurs choix possibles.", c:["input[name=dispos]"]},
+    {q:"Quand êtes-vous disponible ?", c:["input[name=dispos]", "input[name=heures]", "input[name=vehicule]"], duo:true},
     {q:"Où pouvez-vous intervenir ?", c:["[data-groupe=zones]"]},
     {q:"Comment vous appelez-vous ?", c:["input[name=prenom]", "input[name=nom]"], duo:true},
     {q:"Comment pouvons-nous vous joindre ?", c:["input[name=tel]", "input[name=email]"], duo:true},
     {q:"Où habitez-vous ?", c:["input[name=adresse]", "input[name=cp]", "input[name=commune]"], duo:true},
-    {q:"Un mot sur vous ?", aide:"Facultatif : ce qui vous plaît dans ce métier, une expérience à souligner…", c:[".mode-serveur", "textarea[name=experience]"]},
+    {q:"Un mot sur vous ?", c:["input[name=references]", ".mode-serveur", "textarea[name=experience]"], duo:true},
     {q:"C’est presque fini.", aide:"Relisez si besoin, puis envoyez votre candidature.", c:[".verif", ".consentement", ".erreur-rgpd"]}
   ];
   function message(ctrl){
@@ -626,6 +669,8 @@ const ZK = {
     if (ctrl.type === "email" && ctrl.value && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(ctrl.value)) return "Vérifiez l’adresse e-mail.";
     if (ctrl.name === "tel" && ctrl.value.replace(/\D/g,"").length < 9) return "Indiquez un numéro complet.";
     if (ctrl.name === "cp" && !/^\d{5}$/.test(ctrl.value.trim())) return "Indiquez un code postal à 5 chiffres.";
+    if (ctrl.name === "siret" && ctrl.value.trim() && ctrl.value.replace(/\D/g,"").length !== 14) return "Un numéro SIRET compte 14 chiffres.";
+    if (/^tarif_/.test(ctrl.name) && ctrl.value.trim() && !/^\d{1,3}([.,]\d{1,2})?$/.test(ctrl.value.trim())) return "Indiquez un montant, par exemple 18 ou 18,50.";
     return "";
   }
   function verifierEtape(bloc){
@@ -639,6 +684,10 @@ const ZK = {
         var vide = !c.querySelector("input:checked"), m = "";
         if (vide && c.querySelector("[data-groupe=metiers]")) m = "Choisissez au moins un métier.";
         if (vide && c.querySelector("[data-groupe=zones]")) m = "Choisissez au moins une zone.";
+        var oblig = c.querySelector("[data-obligatoire]");
+        if (vide && oblig) m = oblig.dataset.obligatoire;
+        var veh = c.querySelector("input[name=vehicule]:checked"), f = c.closest("form");
+        if (veh && veh.value !== "Permis et véhicule" && f.querySelector('input[name=metiers][value="Soutien scolaire"]').checked) m = "Le soutien scolaire demande d’être véhiculé pour se rendre chez les familles.";
         dire(c.querySelector("input"), m, err); return;
       }
       var ctrl = c.querySelector("input,select,textarea");
@@ -733,6 +782,10 @@ const ZK = {
       if (sousItems(actuelle).length && sousIdx > 0) { sousIdx--; afficherSous(); return; }
       aller(precedente(actuelle), false, true);
     }
+    form.addEventListener("input", function(e){
+      var c = e.target.closest(".champ:not(.questionnaire)"), err = c && c.querySelector(":scope > .erreur");
+      if (err && err.textContent) { err.textContent = ""; e.target.removeAttribute("aria-invalid"); }
+    });
     form.addEventListener("keydown", function(e){
       if (e.key !== "Enter" || e.target.tagName === "TEXTAREA" || e.target.tagName === "BUTTON") return;
       if (actuelle < blocs.length - 1) { e.preventDefault(); suivant(); }
@@ -751,17 +804,26 @@ const ZK = {
   }
   document.querySelectorAll("form.demande").forEach(function(f){ construire(f, DEVIS); });
   document.querySelectorAll("form.candidature").forEach(function(f){
-    // La question SAP ne concerne que les indépendant(e)s
+    // Les questions sur l'entreprise et les tarifs ne concernent que les indépendant(e)s
     var statut = f.querySelector("select[name=statut]"), sap = f.querySelector("select[name=sap]");
-    if (statut && sap) {
-      var nc = document.createElement("option"); nc.textContent = "Non concerné(e) : je cherche un contrat de travail"; nc.value = nc.textContent; nc.hidden = true; sap.appendChild(nc);
-      var majSap = function(){
-        var salarie = /salarié/.test(statut.value), champ = sap.closest(".champ");
-        champ.hidden = salarie; sap.required = !salarie;
-        if (salarie) sap.value = nc.value; else if (sap.value === nc.value) sap.value = "";
-      };
-      statut.addEventListener("change", majSap); f.addEventListener("reset", function(){ setTimeout(majSap, 0); }); majSap();
-    }
+    var majAffichage = function(){
+      var salarie = /salarié/.test(statut.value), creation = /crée/.test(statut.value), deux = /deux/.test(statut.value);
+      var coches = Array.prototype.map.call(f.querySelectorAll("input[name=metiers]:checked"), function(x){ return x.value; });
+      f.querySelectorAll("[data-emploi]").forEach(function(c){ c.hidden = !(salarie || deux); });
+      f.querySelectorAll("[data-independant]").forEach(function(c){
+        c.hidden = salarie
+          || (c.hasAttribute("data-installe") && deux)
+          || (c.hasAttribute("data-siret") && creation)
+          || (c.hasAttribute("data-sap-oui") && sap.value !== "Oui")
+          || (c.hasAttribute("data-tarif") && coches.indexOf(c.dataset.tarif) === -1);
+      });
+      // « Les deux » : la personne n'a pas forcément d'entreprise, SIRET et tarifs restent facultatifs
+      f.querySelectorAll("[data-siret] input, [data-tarif] input").forEach(function(x){ x.required = !deux; });
+      f.querySelectorAll("[data-deux]").forEach(function(x){ x.hidden = !deux; });
+    };
+    f.addEventListener("change", majAffichage);
+    f.addEventListener("reset", function(){ setTimeout(majAffichage, 0); });
+    majAffichage();
     construire(f, CANDIDATURE);
   });
 })();
